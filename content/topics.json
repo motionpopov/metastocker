@@ -642,160 +642,160 @@
   {
     "slug": "stock-csv-spreadsheet-delimiters",
     "category": "exports",
-    "intent": "Diagnose semicolon versus comma CSV imports",
-    "brief": "Locale changes spreadsheet interpretation; preserve quoted fields.",
+    "intent": "Why does my stock CSV open in one column?",
+    "brief": "Give a copyable CSV with three comma-delimited columns. Show how to import with the matching delimiter and verify that a quoted keyword list stays in one cell.",
     "initial": false,
     "order": 81
   },
   {
     "slug": "stock-csv-backup-strategy",
     "category": "exports",
-    "intent": "Keep recoverable metadata export versions",
-    "brief": "Original draft, reviewed CSV and portal confirmation note.",
+    "intent": "How can I recover an earlier reviewed metadata CSV?",
+    "brief": "Give three example filenames and a restore drill that checks one row by filename.",
     "initial": false,
     "order": 82
   },
   {
     "slug": "local-ai-model-cache-eviction",
     "category": "local-ai",
-    "intent": "Recover when a browser model cache disappears",
-    "brief": "Browser cleanup and private profile behavior; redownload explicitly.",
+    "intent": "Why is MetaStocker downloading my local model again?",
+    "brief": "Walk through a missing cache after browser cleanup. Identify the setting, download explicitly and verify one image.",
     "initial": false,
     "order": 83
   },
   {
     "slug": "local-ai-browser-profile",
     "category": "local-ai",
-    "intent": "Understand model downloads across browser profiles",
-    "brief": "Same laptop, two profiles, independent caches.",
+    "intent": "Can two browser profiles share a downloaded MetaStocker model?",
+    "brief": "Compare the same model in two profiles and show what to check before a second download.",
     "initial": false,
     "order": 84
   },
   {
     "slug": "local-ai-cancel-batch",
     "category": "local-ai",
-    "intent": "Cancel a batch and preserve reviewed results",
-    "brief": "Distinguish cancellation from failed output; don't close unsaved work.",
+    "intent": "How do I stop a local batch and save results that are already ready?",
+    "brief": "Use actual controls and show how to verify exported rows before closing the tab.",
     "initial": false,
     "order": 85
   },
   {
     "slug": "local-ai-small-sample-test",
     "category": "local-ai",
-    "intent": "Design a ten-file local AI trial",
-    "brief": "Representative formats and difficult cases, record edits needed.",
+    "intent": "How can I test a local model on ten files before a full batch?",
+    "brief": "Give a fillable ten-file scorecard and a pass/hold decision using one labeled hypothetical row.",
     "initial": false,
     "order": 86
   },
   {
     "slug": "local-ai-model-switching",
     "category": "local-ai",
-    "intent": "Switch local models without wasting memory",
-    "brief": "Unload old model, load selected, start single thread.",
+    "intent": "How do I switch from Gemma to Qwen in MetaStocker?",
+    "brief": "Walk through unloading, selecting the next model, downloading if needed and checking a single output.",
     "initial": false,
     "order": 87
   },
   {
     "slug": "local-ai-network-download-errors",
     "category": "local-ai",
-    "intent": "Diagnose interrupted model downloads",
-    "brief": "Network hosts, available storage and error messages without disabling security.",
+    "intent": "What should I check when a local model download stops?",
+    "brief": "Distinguish network, storage and model loading failures using observable symptoms and a one-file retest.",
     "initial": false,
     "order": 88
   },
   {
     "slug": "local-ai-output-review",
     "category": "local-ai",
-    "intent": "Check valid-looking AI output for factual errors",
-    "brief": "Well-formed metadata can still describe the wrong object.",
+    "intent": "How do I spot invented details in an otherwise valid AI title?",
+    "brief": "Compare a sample input description, faulty title and corrected title, highlighting the unsupported detail.",
     "initial": false,
     "order": 89
   },
   {
     "slug": "local-ai-battery-workflow",
     "category": "local-ai",
-    "intent": "Plan a laptop keywording session",
-    "brief": "Power supply, cooling, measured throughput, no hardware promises.",
+    "intent": "How should I compare local keywording on battery and plugged in?",
+    "brief": "Give a repeatable same-files protocol and blank measurement table. Cite measurements only if supplied.",
     "initial": false,
     "order": 90
   },
   {
     "slug": "photographer-alt-text-vs-caption",
     "category": "seo",
-    "intent": "Distinguish alt text, captions and stock keywords",
-    "brief": "Same ceramic cup image in three different contexts.",
+    "intent": "Should image alt text, a caption and stock keywords be the same?",
+    "brief": "Write all three for one cup photo and explain the distinct job each version performs.",
     "initial": false,
     "order": 91
   },
   {
     "slug": "photographer-canonical-urls",
     "category": "seo",
-    "intent": "Choose canonical portfolio URLs",
-    "brief": "Tracking parameters and duplicate routes do not need extra indexable pages.",
+    "intent": "Which URL should be canonical when a portfolio image page has tracking parameters?",
+    "brief": "Show a base URL, its tagged variant and a matching canonical tag. Explain how to verify the rendered link.",
     "initial": false,
     "order": 92
   },
   {
     "slug": "photographer-internal-links",
     "category": "seo",
-    "intent": "Link related portfolio guides usefully",
-    "brief": "Specific next-step articles rather than repeated generic link blocks.",
+    "intent": "Where should I link next from a portfolio workflow guide?",
+    "brief": "Choose two specific next tasks and write anchor text that makes each destination clear.",
     "initial": false,
     "order": 93
   },
   {
     "slug": "photographer-page-titles",
     "category": "seo",
-    "intent": "Write clear page titles for a stock workflow blog",
-    "brief": "Match actual question answered, avoid unsupported best claims.",
+    "intent": "How do I title a guide that solves one stock-upload error?",
+    "brief": "Give a vague title and an accurate replacement for a specific error; match the actual fix.",
     "initial": false,
     "order": 94
   },
   {
     "slug": "photographer-meta-descriptions",
     "category": "seo",
-    "intent": "Write useful search descriptions",
-    "brief": "Summarize concrete page value without clickbait or ranking promises.",
+    "intent": "What should a meta description say for a CSV troubleshooting article?",
+    "brief": "Write a description that names the symptom and fix and explain which promise it makes.",
     "initial": false,
     "order": 95
   },
   {
     "slug": "photographer-search-console-pages",
     "category": "seo",
-    "intent": "Read indexing reports without panic",
-    "brief": "Submitted versus discovered versus indexed pages and waiting for data.",
+    "intent": "Why does a submitted portfolio URL still show as unindexed?",
+    "brief": "Use a labeled hypothetical inspection result and show the next check for each relevant status.",
     "initial": false,
     "order": 96
   },
   {
     "slug": "photographer-update-old-guides",
     "category": "seo",
-    "intent": "Update old metadata guides honestly",
-    "brief": "Verify changed steps and only change modified date when content changes.",
+    "intent": "When should I change the modification date of a stock tutorial?",
+    "brief": "Compare a substantive changed step with a formatting change and show the dates for each.",
     "initial": false,
     "order": 97
   },
   {
     "slug": "stock-blog-content-calendar",
     "category": "seo",
-    "intent": "Plan a useful stock contributor content calendar",
-    "brief": "Distinct reader questions instead of keyword permutations.",
+    "intent": "How do I plan four distinct posts for stock contributors?",
+    "brief": "Show four reader questions with four different deliverables, including one pair to consolidate.",
     "initial": false,
     "order": 98
   },
   {
     "slug": "stock-blog-original-examples",
     "category": "seo",
-    "intent": "Create original worked examples for tutorials",
-    "brief": "Use owned assets or clearly described hypothetical scenes.",
+    "intent": "How can I build an original worked example for a metadata guide?",
+    "brief": "Start with supplied shoot notes, show a draft, an explicit error and a corrected metadata row.",
     "initial": false,
     "order": 99
   },
   {
     "slug": "stock-blog-search-intent",
     "category": "seo",
-    "intent": "Match a contributor guide to its search intent",
-    "brief": "Troubleshooting CSV versus choosing a keyword tool; different deliverables.",
+    "intent": "Should choosing a keyword tool and fixing a CSV import be separate pages?",
+    "brief": "Compare the two queries, their first answers and the checkable outcome for each.",
     "initial": false,
     "order": 100
   },

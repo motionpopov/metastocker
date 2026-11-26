@@ -64,6 +64,9 @@ Use natural native Russian, Bengali and Hindi. Do not mechanically copy a review
     prompt += '\nText fields by path: ' + json.dumps(text_fields(article), ensure_ascii=False)
     prompt += '\nReference facts: ' + (ROOT / 'seo/sources.json').read_text()
     if fresh_sources:
+        prompt += ('\nPrefer current evidence for the same platform and format over older reference notes. '
+                   'A limit in MetaStocker’s UI can differ from the receiving platform’s CSV specification. '
+                   'Omit unrelated limits when the question is about a different task.')
         prompt += '\nCurrent official-source evidence: ' + json.dumps(fresh_sources, ensure_ascii=False)
     remote(host, prefix + ['mkdir', '-m', '700', work], capture_output=True)
     remote(host, prefix + ['tee', work + '/schema.json'], input=json.dumps(schema).encode(), stdout=subprocess.DEVNULL)

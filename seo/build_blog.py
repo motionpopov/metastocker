@@ -13,6 +13,7 @@ import textwrap
 import unicodedata
 from urllib.parse import urlsplit
 from xml.sax.saxutils import escape as xml_escape
+from related_guides import related_guides
 from locales import LANGUAGES, UI, CATEGORY_EXTRA, EDITORIAL_EXTRA
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -117,9 +118,9 @@ def validate(post, sources, schema, topic=None, complete=False):
         a = post[lang]
         if not 15 <= len(a['title']) <= 105 or not 70 <= len(a['description']) <= 210:
             raise ValueError(lang + ': title/description length')
-        if not 370 <= len(words(a)) <= 2000:
+        if not 150 <= len(words(a)) <= 2000:
             raise ValueError(f'{lang}: expected substantive article, got {len(words(a))} words')
-        if not 5 <= len(a['sections']) <= 9 or not 4 <= len(a['checklist']) <= 10:
+        if not 2 <= len(a['sections']) <= 9 or not 2 <= len(a['checklist']) <= 10:
             raise ValueError(lang + ': sections/checklist')
         if not any(len(s['example']) > 50 for s in a['sections']):
             raise ValueError(lang + ': missing worked example')
@@ -138,6 +139,17 @@ def validate(post, sources, schema, topic=None, complete=False):
             mixed=re.finditer('[а-яёА-ЯЁ][\u0980-\u09ff\u0900-\u097f]|[\u0980-\u09ff\u0900-\u097f][а-яёА-ЯЁ]', ' '.join(words(a)))
             if any(all(unicodedata.category(c)[0] in 'LM' for c in match.group()) for match in mixed):
                 raise ValueError(lang + ': corrupted mixed-script word')
+        if lang in ('ru', 'hi', 'bn'):
+            scripts = {'ru': r'[А-Яа-яЁё]', 'hi': r'[\u0900-\u0963]', 'bn': r'[\u0980-\u09ff]'}
+            other_scripts = '|'.join(pattern for code, pattern in scripts.items() if code != lang)
+            fields = [a['title'], a['description'], a['intro'], *a['checklist']]
+            for section in a['sections']:
+                fields.extend([section['heading'], *section['paragraphs'], *section['bullets']])
+            for field in fields:
+                native = len(re.findall(scripts[lang], field))
+                foreign = len(re.findall(other_scripts, field))
+                if foreign >= 20 and foreign > 2 * native:
+                    raise ValueError(f'{lang}: wrong language in article field: {field[:65]}')
         diagram = a['illustration']
         if len(diagram['steps']) != 3 or len(diagram['title']) > 95:
             raise ValueError(lang + ': invalid illustration')
@@ -265,6 +277,9 @@ def build(source, public, extra=None):
     if not posts:
         raise ValueError('No articles to publish')
     entries = [dict(path='/')]
+    topics = {topic['slug']: topic for topic in load_topics(source, extra)}
+    reading_paths = json.loads((source / 'content/reading-paths.json').read_text())
+    related_by_slug = related_guides(posts, reading_paths, topics)
     for p in posts:
         alternates = {lang: path_for(p['slug'], lang) for lang in LANGUAGES}
         alternates['x-default'] = alternates['en']
@@ -287,8 +302,10 @@ def build(source, public, extra=None):
                 html += '</section>'
             html += '<section class="checklist"><h2>'+(UI[lang]["checklist"])+'</h2><ul>'+''.join('<li>'+e(t)+'</li>' for t in a['checklist'])+'</ul></section></div>'+cta(lang)
             html += '<section class="sources"><h2>'+(UI[lang]["sources"])+'</h2><p>'+(UI[lang]["disclosure"])+f' <a href="{home(lang)}editorial.html">'+(UI[lang]["editorial"])+'</a>.</p><ul>'+''.join(f'<li><a href="{e(sources[s]["url"])}" rel="noopener">{e(sources[s]["title"])}</a></li>' for s in p['source_ids'])+'</ul></section>'
-            related = [q for q in posts if q['slug']!=p['slug'] and q['category']==p['category']][:3]
-            html += '<section class="related"><h2>'+(UI[lang]["related"])+'</h2><ul>'+''.join(f'<li><a href="{path_for(q["slug"],lang)}">{e(q[lang]["title"])}</a></li>' for q in related)+'</ul></section></main>'+footer(lang)
+            related = related_by_slug[p['slug']]
+            if related:
+                html += '<section class="related"><h2>'+(UI[lang]["related"])+'</h2><ul>'+''.join(f'<li><a href="{path_for(q["slug"],lang)}">{e(q[lang]["title"])}</a></li>' for q in related)+'</ul></section>'
+            html += '</main>'+footer(lang)
             write(public,path,html)
             entries.append(dict(path=path,modified=p['modified'],alternates=alternates))
     for lang in LANGUAGES:

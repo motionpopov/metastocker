@@ -28,6 +28,8 @@ def write_one(topic, destination, host=None, feedback='', fresh_sources=None):
     schema = (ROOT / 'seo/article.schema.json').read_bytes()
     remote(host, prefix + ['tee', work + '/schema.json'], input=schema, stdout=subprocess.DEVNULL)
     sources = json.loads((ROOT / 'seo/sources.json').read_text())
+    if fresh_sources:
+        sources = {key: value for key, value in sources.items() if key == 'metastocker' or key in fresh_sources}
     prompt = (ROOT / 'seo/writer-instructions.txt').read_text()
     prompt += '\nToday: ' + date.today().isoformat() + '\nAssignment: ' + json.dumps(topic, ensure_ascii=False)
     prompt += '\nVerified reference dossier: ' + json.dumps(sources, ensure_ascii=False)

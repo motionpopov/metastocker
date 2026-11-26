@@ -75,8 +75,8 @@
       {
         "heading": "Use local generation as a drafting aid",
         "paragraphs": [
-          "MetaStocker’s local mode runs supported vision and thinking models in the browser through WebGPU workers. The default local model is Gemma 4 E2B, and the first model download needs internet access. Loading a model into working memory is different from keeping downloaded browser files in cache; browser storage can be evicted, and local execution is not a promise of permanent offline use.",
-          "Give the generator narrow, factual context such as “unbranded reusable steel bottle; steel verified in shoot notes; isolated on white; no visible logo.” Then edit every result. A requested tag count can be validated mechanically, but that does not make the terms accurate. If a batch contains different products, avoid blanket context and review each file separately. Start with one local thread; additional threads may load another model copy and require more resources."
+          "MetaStocker’s local mode runs supported vision and thinking models in the browser through WebGPU workers. Select the local model explicitly; the first model download needs internet access. Loading a model into working memory is different from keeping downloaded browser files in cache; browser storage can be evicted, and local execution is not a promise of permanent offline use.",
+          "Give the generator narrow, factual context such as “unbranded reusable steel bottle; steel verified in shoot notes; isolated on white; no visible logo.” Then edit every result. A requested tag count can be validated mechanically, but that does not make the terms accurate. If a batch contains different products, avoid blanket context and review each file separately. For local processing, start with Batch size 1 and compare size 2 if relevant. Ready images are batched for Qwen; Gemma may use smaller groups for accuracy. More images may need more working memory, but batching does not create additional model copies. Threads applies to the cloud API."
         ],
         "bullets": [
           "State verified facts and visual presentation in the batch description.",
@@ -181,8 +181,8 @@
       {
         "heading": "Используйте локальный генератор только как черновик",
         "paragraphs": [
-          "Локальный режим MetaStocker запускает поддерживаемые модели в браузере через WebGPU-воркеры. По умолчанию используется Gemma 4 E2B, а первая загрузка модели требует интернета. Загруженная в рабочую память модель — не то же самое, что сохранённые файлы браузерного кэша: хранилище может очищаться, поэтому нельзя обещать постоянную работу офлайн.",
-          "Передайте генератору узкий контекст: “unbranded reusable steel bottle; steel verified in shoot notes; isolated on white; no visible logo”. Затем вручную отредактируйте результат. Проверка запрошенного количества тегов подтверждает лишь количество, а не точность. Для смешанной пачки не используйте общие теги. Начните с одного локального потока: дополнительные потоки могут загружать отдельную копию модели и требовать больше памяти."
+          "Локальный режим MetaStocker запускает поддерживаемые модели в браузере через WebGPU-воркеры. Локальную модель нужно выбрать явно; первая загрузка модели требует интернета. Загруженная в рабочую память модель — не то же самое, что сохранённые файлы браузера: хранилище может очищаться, поэтому нельзя обещать постоянную работу офлайн.",
+          "Передайте генератору узкий контекст: “unbranded reusable steel bottle; steel verified in shoot notes; isolated on white; no visible logo”. Затем вручную отредактируйте результат. Проверка запрошенного количества тегов подтверждает лишь количество, а не точность. Для смешанной пачки не используйте общий контекст и проверьте каждый файл отдельно. Для локальной обработки начните с Batch size 1 и при необходимости сравните с размером 2. Готовые изображения для Qwen обрабатываются группами, а для Gemma можно использовать меньшие группы ради точности. Большему числу изображений может потребоваться больше рабочей памяти, но дополнительные копии модели не создаются. Параметр Threads относится к облачному API."
         ],
         "bullets": [
           "Указывайте только подтверждённые факты и видимую подачу.",
@@ -219,7 +219,7 @@
     }
   },
   "published": "2026-09-18",
-  "modified": "2026-09-18",
+  "modified": "2026-11-26",
   "bn": {
     "title": "ব্র্যান্ডহীন স্টিলের বোতলের পণ্যের ছবির কীওয়ার্ড উদাহরণ",
     "description": "ব্র্যান্ডহীন পুনর্ব্যবহারযোগ্য স্টিলের বোতলের জন্য নির্ভুল স্টক কীওয়ার্ড তৈরি করুন—উদাহরণ, ইংরেজি মেটাডেটা ও ব্যবহারিক পর্যালোচনা-ধাপসহ।",
@@ -289,8 +289,8 @@
       {
         "heading": "স্থানীয় জেনারেশনকে খসড়া তৈরির সহায়ক হিসেবে ব্যবহার করুন",
         "paragraphs": [
-          "MetaStocker-এর স্থানীয় মোড WebGPU কর্মীর মাধ্যমে ব্রাউজারে সমর্থিত ভিশন ও চিন্তন মডেল চালায়। ডিফল্ট স্থানীয় মডেল হলো Gemma 4 E2B, এবং প্রথম মডেল ডাউনলোডে ইন্টারনেট সংযোগ দরকার। মডেলকে কাজের মেমরিতে লোড করা এবং ডাউনলোড করা ব্রাউজার ফাইল ক্যাশে রেখে দেওয়া এক বিষয় নয়; ব্রাউজারের সঞ্চয়স্থান সরিয়ে দেওয়া হতে পারে, আর স্থানীয় কার্যকরিতা স্থায়ী অফলাইন ব্যবহারের প্রতিশ্রুতি নয়।",
-          "জেনারেটরকে “unbranded reusable steel bottle; steel verified in shoot notes; isolated on white; no visible logo.”-এর মতো সংক্ষিপ্ত, তথ্যভিত্তিক প্রেক্ষাপট দিন। এরপর প্রতিটি ফল সম্পাদনা করুন। চাওয়া ট্যাগের সংখ্যা যান্ত্রিকভাবে যাচাই করা যায়, কিন্তু তাতে শব্দগুলো নির্ভুল হয়ে যায় না। একটি ব্যাচে ভিন্ন পণ্য থাকলে সবার ওপর একই প্রেক্ষাপট প্রয়োগ করবেন না এবং প্রতিটি ফাইল আলাদাভাবে পর্যালোচনা করুন। একটি স্থানীয় থ্রেড দিয়ে শুরু করুন; অতিরিক্ত থ্রেড আরেকটি মডেলের অনুলিপি লোড করতে পারে এবং বেশি সম্পদ লাগতে পারে।"
+          "MetaStocker-এর স্থানীয় মোড WebGPU কর্মীদের মাধ্যমে ব্রাউজারে সমর্থিত ভিশন ও চিন্তন মডেল চালায়। স্থানীয় মডেলটি স্পষ্টভাবে নির্বাচন করতে হবে; প্রথম মডেল ডাউনলোডে ইন্টারনেট সংযোগ দরকার। মডেলকে কাজের মেমরিতে লোড করা এবং ডাউনলোড করা ব্রাউজার ফাইল সংরক্ষণ করা এক বিষয় নয়; ব্রাউজারের সঞ্চয়স্থান সরিয়ে দেওয়া হতে পারে, আর স্থানীয় কার্যকরিতা স্থায়ী অফলাইন ব্যবহারের প্রতিশ্রুতি নয়।",
+          "জেনারেটরকে “unbranded reusable steel bottle; steel verified in shoot notes; isolated on white; no visible logo.”-এর মতো সংক্ষিপ্ত, তথ্যভিত্তিক প্রেক্ষাপট দিন। এরপর প্রতিটি ফল সম্পাদনা করুন। চাওয়া ট্যাগের সংখ্যা যান্ত্রিকভাবে যাচাই করা যায়, কিন্তু তাতে শব্দগুলো নির্ভুল হয়ে যায় না। একটি ব্যাচে ভিন্ন পণ্য থাকলে সবার ওপর একই প্রেক্ষাপট প্রয়োগ করবেন না এবং প্রতিটি ফাইল আলাদাভাবে পর্যালোচনা করুন। স্থানীয় প্রক্রিয়াকরণের জন্য Batch size 1 দিয়ে শুরু করুন এবং প্রাসঙ্গিক হলে size 2-এর সঙ্গে তুলনা করুন। Qwen-এর জন্য প্রস্তুত ছবিগুলো ব্যাচে প্রক্রিয়া করা হয়; নির্ভুলতার জন্য Gemma-তে ছোট দল ব্যবহার করা যেতে পারে। বেশি ছবির জন্য বেশি কাজের মেমরি লাগতে পারে, কিন্তু এতে মডেলের অতিরিক্ত কপি তৈরি হয় না। Threads ক্লাউড API-র ক্ষেত্রে প্রযোজ্য।"
         ],
         "bullets": [
           "ব্যাচের বর্ণনায় যাচাই করা তথ্য ও ছবিতে দেখা উপস্থাপন-পদ্ধতি লিখুন।",
@@ -395,8 +395,8 @@
       {
         "heading": "स्थानीय जनरेशन को मसौदा-सहायता की तरह इस्तेमाल करें",
         "paragraphs": [
-          "MetaStocker का स्थानीय मोड WebGPU वर्कर के ज़रिए ब्राउज़र में समर्थित विज़न और थिंकिंग मॉडल चलाता है। डिफ़ॉल्ट स्थानीय मॉडल Gemma 4 E2B है और पहली बार मॉडल डाउनलोड करने के लिए इंटरनेट चाहिए। मॉडल को कामकाजी मेमरी में लोड करना और डाउनलोड की गई ब्राउज़र फ़ाइलों को कैश में रखना अलग बातें हैं; ब्राउज़र स्टोरेज हटाया जा सकता है और स्थानीय संचालन स्थायी ऑफ़लाइन उपयोग का वादा नहीं है।",
-          "जनरेटर को “unbranded reusable steel bottle; steel verified in shoot notes; isolated on white; no visible logo.” जैसा संकीर्ण, तथ्यात्मक संदर्भ दें। फिर हर परिणाम संपादित करें। मांगी गई टैग संख्या को यांत्रिक रूप से जांचा जा सकता है, लेकिन इससे शब्द सटीक नहीं हो जाते। यदि किसी बैच में अलग-अलग उत्पाद हैं, तो सभी पर एक जैसा संदर्भ न लगाएं और हर फ़ाइल अलग से जांचें। एक स्थानीय थ्रेड से शुरू करें; अतिरिक्त थ्रेड मॉडल की दूसरी प्रति लोड कर सकते हैं और अधिक संसाधन मांग सकते हैं।"
+          "MetaStocker का स्थानीय मोड WebGPU वर्करों के ज़रिए ब्राउज़र में समर्थित विज़न और थिंकिंग मॉडल चलाता है। स्थानीय मॉडल को स्पष्ट रूप से चुनें; पहली बार मॉडल डाउनलोड करने के लिए इंटरनेट चाहिए। मॉडल को कामकाजी मेमरी में लोड करना और डाउनलोड की गई ब्राउज़र फ़ाइलों को कैश में रखना अलग बातें हैं; ब्राउज़र स्टोरेज हटाया जा सकता है और स्थानीय संचालन स्थायी ऑफ़लाइन उपयोग का वादा नहीं है।",
+          "जनरेटर को “unbranded reusable steel bottle; steel verified in shoot notes; isolated on white; no visible logo.” जैसा संकीर्ण, तथ्यात्मक संदर्भ दें। फिर हर परिणाम संपादित करें। मांगी गई टैग संख्या को यांत्रिक रूप से जांचा जा सकता है, लेकिन इससे शब्द सटीक नहीं हो जाते। यदि किसी बैच में अलग-अलग उत्पाद हैं, तो सभी पर एक जैसा संदर्भ न लगाएं और हर फ़ाइल अलग से जांचें। स्थानीय प्रसंस्करण के लिए Batch size 1 से शुरू करें और प्रासंगिक होने पर size 2 से तुलना करें। Qwen के लिए तैयार छवियों को बैच में प्रोसेस किया जाता है; सटीकता के लिए Gemma में छोटे समूह इस्तेमाल किए जा सकते हैं। अधिक छवियों के लिए अधिक कार्यशील मेमरी लग सकती है, लेकिन इससे मॉडल की अतिरिक्त प्रतियां नहीं बनतीं। Threads क्लाउड API पर लागू होता है।"
         ],
         "bullets": [
           "बैच-विवरण में सत्यापित तथ्य और तस्वीर में दिखाई देने वाला रूप लिखें।",

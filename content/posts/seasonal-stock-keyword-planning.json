@@ -64,7 +64,7 @@
       {
         "heading": "Use a local generator as a drafting aid",
         "paragraphs": [
-          "MetaStocker can generate editable metadata locally in the browser using its supported local models, with the default model loaded explicitly by the user. Treat the output as a draft: provide batch context that states only shared facts, inspect each file, and remove unsupported holiday terms. Extra tags still need file-by-file review; a requested count is not evidence that every tag is accurate.",
+          "MetaStocker can generate editable metadata locally in the browser using its supported local models, after you explicitly select a local model. Treat the output as a draft: provide batch context that states only shared facts, inspect each file, and remove unsupported holiday terms. Extra tags still need file-by-file review; a requested count is not evidence that every tag is accurate.",
           "Local execution keeps photos, prompts, and results on the device during local mode, but the first model download needs internet. Model memory and browser cache are different things. Exporters create files for supported formats; they do not upload or submit them, guarantee acceptance, or embed metadata into the original image."
         ],
         "bullets": [],
@@ -217,7 +217,7 @@
     }
   },
   "published": "2026-09-18",
-  "modified": "2026-09-18",
+  "modified": "2026-11-26",
   "bn": {
     "title": "সম্পদের ভুল পরিচয় না দিয়ে ঋতুভিত্তিক স্টক কীওয়ার্ড",
     "description": "শরতের স্টক মেটাডেটা পরিকল্পনা, দৃশ্যমান ঋতুসংকেত আলাদা করা এবং অপ্রমাণিত বড়দিন বা হ্যালোউইনের দাবি এড়ানোর ব্যবহারিক কর্মপদ্ধতি।",
@@ -276,7 +276,7 @@
       {
         "heading": "স্থানীয় জেনারেটরকে খসড়া তৈরির সহায়ক হিসেবে ব্যবহার করুন",
         "paragraphs": [
-          "MetaStocker ব্যবহারকারীর স্পষ্টভাবে লোড করা ডিফল্ট মডেলসহ সমর্থিত স্থানীয় মডেল ব্যবহার করে ব্রাউজারে স্থানীয়ভাবে সম্পাদনাযোগ্য মেটাডেটা তৈরি করতে পারে। ফলাফলকে খসড়া হিসেবে ধরুন: শুধু যৌথ তথ্য উল্লেখ করে ব্যাচের প্রেক্ষাপট দিন, প্রতিটি ফাইল পরীক্ষা করুন এবং অসমর্থিত উৎসবের শব্দ বাদ দিন। অতিরিক্ত ট্যাগেরও ফাইলভিত্তিক পর্যালোচনা দরকার; চাওয়া সংখ্যাটি প্রতিটি ট্যাগ সঠিক হওয়ার প্রমাণ নয়।",
+          "MetaStocker ব্যবহারকারী সমর্থিত স্থানীয় মডেলগুলোর মধ্যে একটি স্পষ্টভাবে নির্বাচন করলে ব্রাউজারে স্থানীয়ভাবে সম্পাদনাযোগ্য মেটাডেটা তৈরি করতে পারে। ফলাফলকে খসড়া হিসেবে ধরুন: শুধু যৌথ তথ্য উল্লেখ করে ব্যাচের প্রেক্ষাপট দিন, প্রতিটি ফাইল পরীক্ষা করুন এবং অসমর্থিত উৎসবের শব্দ বাদ দিন। অতিরিক্ত ট্যাগেরও ফাইলভিত্তিক পর্যালোচনা দরকার; চাওয়া সংখ্যাটি প্রতিটি ট্যাগ সঠিক হওয়ার প্রমাণ নয়।",
           "স্থানীয় মোডে কাজ করলে ছবি, প্রম্পট ও ফলাফল কাজ চলাকালে ডিভাইসেই থাকে, তবে প্রথম মডেল ডাউনলোডের জন্য ইন্টারনেট দরকার। মডেলের মেমরি ও ব্রাউজার ক্যাশ আলাদা বিষয়। এক্সপোর্টার সমর্থিত ফরম্যাটের জন্য ফাইল তৈরি করে; তারা আপলোড বা জমা দেয় না, গ্রহণযোগ্যতার নিশ্চয়তা দেয় না এবং মূল ছবিতে মেটাডেটা বসায় না।"
         ],
         "bullets": [],
@@ -381,7 +381,7 @@
       {
         "heading": "स्थानीय जनरेटर को ड्राफ़्टिंग सहायक की तरह इस्तेमाल करें",
         "paragraphs": [
-          "MetaStocker उपयोगकर्ता द्वारा समर्थित स्थानीय मॉडल में से डिफ़ॉल्ट मॉडल को स्पष्ट रूप से लोड करके, ब्राउज़र में स्थानीय रूप से संपादित किए जा सकने वाले मेटाडेटा बना सकता है। आउटपुट को ड्राफ़्ट मानें: बैच का संदर्भ केवल साझा तथ्यों के साथ दें, हर फ़ाइल की जाँच करें और असमर्थित त्योहार-संबंधी शब्द हटाएं। अतिरिक्त टैग की भी फ़ाइल-दर-फ़ाइल समीक्षा आवश्यक है; माँगी गई संख्या इस बात का प्रमाण नहीं है कि हर टैग सही है।",
+          "MetaStocker उपयोगकर्ता द्वारा समर्थित स्थानीय मॉडलों में से किसी एक को स्पष्ट रूप से चुनने पर, ब्राउज़र में स्थानीय रूप से संपादित किए जा सकने वाले मेटाडेटा बना सकता है। आउटपुट को ड्राफ़्ट मानें: बैच का संदर्भ केवल साझा तथ्यों के साथ दें, हर फ़ाइल की जाँच करें और असमर्थित त्योहार-संबंधी शब्द हटाएँ। अतिरिक्त टैग की भी फ़ाइल-दर-फ़ाइल समीक्षा आवश्यक है; माँगी गई संख्या इस बात का प्रमाण नहीं है कि हर टैग सही है।",
           "स्थानीय मोड में फ़ोटो, प्रॉम्प्ट और परिणाम काम के दौरान डिवाइस पर ही रहते हैं, लेकिन पहला मॉडल डाउनलोड करने के लिए इंटरनेट आवश्यक है। मॉडल मेमोरी और ब्राउज़र कैश अलग चीज़ें हैं। एक्सपोर्टर समर्थित फ़ॉर्मैट के लिए फ़ाइलें बनाते हैं; वे उन्हें अपलोड या सबमिट नहीं करते, स्वीकृति की गारंटी नहीं देते और मूल चित्र में मेटाडेटा एम्बेड नहीं करते।"
         ],
         "bullets": [],

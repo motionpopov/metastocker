@@ -9,7 +9,7 @@
   "en": {
     "title": "How to Generate and Review Stock Keywords Locally with AI",
     "description": "A practical walkthrough for generating stock keywords locally from one bread photo, checking AI mistakes, and exporting clean marketplace metadata.",
-    "intro": "This guide shows a complete local workflow for one example image: a photo of fresh bread on a kitchen table. The aim is not to accept every suggestion from an AI model. It is to create a useful first draft, inspect what the image actually supports, remove invented details, and export only a row you would be comfortable reviewing again in a stock contributor portal.\n\nMetaStocker can run its local vision and thinking models in the visitor’s browser. In local mode, model inference stays on the device rather than going to an AI server. The first model download requires internet access, and the browser needs a compatible WebGPU setup with sufficient memory. Downloaded browser files are not the same as a model actively loaded in memory, so the interface’s Download/Load and unload controls matter. This example starts conservatively with one local thread.",
+    "intro": "This guide shows a complete local workflow for one example image: a photo of fresh bread on a kitchen table. The aim is not to accept every suggestion from an AI model. It is to create a useful first draft, inspect what the image actually supports, remove invented details, and export only a row you would be comfortable reviewing again in a stock contributor portal.\n\nMetaStocker can run its local vision and thinking models in the visitor’s browser. In local mode, model inference stays on the device rather than going to an AI server. The first model download requires internet access, and the browser needs a compatible WebGPU setup with sufficient memory. Downloaded browser files are not the same as a model actively loaded in memory, so the interface’s Download & load and unload controls matter. This example starts conservatively with local Batch size 1.",
     "sections": [
       {
         "heading": "1. Prepare the image and the facts",
@@ -25,10 +25,10 @@
         "example": "Visible facts: sliced bread, whole loaf, wooden table, indoor food setting.\nUnsupported assumptions: wheat ingredients, homemade recipe, bakery name, country, gluten-free status."
       },
       {
-        "heading": "2. Download, load, and start with one thread",
+        "heading": "2. Download, load, and start with Batch size 1",
         "paragraphs": [
-          "Open the local generator and choose a local model. Explicitly select Download/Load and wait for the model to become ready. The initial download needs internet access. Afterward, the model may remain available in browser storage, but that cached download is different from the model copy currently loaded for inference.",
-          "Set the local parallel thread count to one for the first pass. Multiple local threads can load separate model copies, which may increase memory pressure. After you understand the workflow, you can test a second thread if your browser, GPU, and available memory handle it reliably. A browser that supports WebGPU does not automatically guarantee that a particular model will fit.",
+          "Open the local generator and explicitly select a local model. Select Download & load and wait for the model to become ready. The initial download needs internet access. Afterward, the model files may remain available in browser storage, but that retained download is different from the model currently loaded in memory for inference.",
+          "Set the local Batch size to 1 for the first pass. Local batching keeps one model in memory; increasing the batch size may require more working memory, but it does not create additional model copies. After you understand the workflow, you can compare Batch size 2 if your browser, GPU, and available memory handle it reliably. A browser that supports WebGPU does not automatically guarantee that a particular model will fit.",
           "Select the bread image and start generation. If the preview does not appear or the browser struggles, pause and check the model state, browser compatibility, and available memory before changing the metadata."
         ],
         "bullets": [
@@ -36,7 +36,7 @@
           "Do not expect automatic cloud fallback if local inference cannot run.",
           "Unload the model when finished if you want to release active memory; deleting browser model files is a separate action."
         ],
-        "example": "Starting setup: local model; Download/Load completed; local threads: 1; input: fresh-bread.jpg."
+        "example": "Starting setup: local model explicitly selected; Download & load completed; local Batch size: 1; input: fresh-bread.jpg."
       },
       {
         "heading": "3. Observe the preview before judging keywords",
@@ -98,7 +98,7 @@
     ],
     "checklist": [
       "Download and load the local model explicitly.",
-      "Start with one local thread.",
+      "Start with local Batch size 1.",
       "Describe only facts you can defend.",
       "Observe the generated preview before editing.",
       "Remove invented ingredients such as wheat, butter, or sourdough unless verified.",
@@ -112,7 +112,7 @@
       "steps": [
         {
           "label": "Load one local model",
-          "detail": "Download/load the model and begin with one browser thread."
+          "detail": "Download/load the model and begin with local Batch size 1."
         },
         {
           "label": "Audit the bread preview",
@@ -128,7 +128,7 @@
   "ru": {
     "title": "Как локально создать и проверить ключевые слова для стока",
     "description": "Практическое руководство: создайте локальные AI-ключевые слова для фото хлеба, удалите ошибки и экспортируйте проверенные метаданные.",
-    "intro": "Ниже показан полный локальный процесс на одном примере: фотография свежего хлеба на кухонном столе. Задача не в том, чтобы без проверки принять все предложения AI. Сначала нужно получить черновик, затем сопоставить каждое слово с тем, что действительно видно на снимке, удалить выдуманные детали и только после этого экспортировать строку метаданных для дальнейшей проверки на стоковой площадке.\n\nMetaStocker может запускать локальные модели зрения и рассуждения в браузере посетителя. В локальном режиме вывод модели выполняется на устройстве, а не на AI-сервере. Первое скачивание модели требует интернета; также нужны совместимые браузер, WebGPU, GPU и достаточная память. Файлы модели, сохранённые в кэше браузера, не равны модели, загруженной в активную память. Поэтому в примере мы явно выполняем Download/Load и начинаем с одного локального потока.",
+    "intro": "Ниже показан полный локальный процесс на одном примере: фотография свежего хлеба на кухонном столе. Задача не в том, чтобы без проверки принять все предложения AI. Сначала нужно получить черновик, затем сопоставить каждое слово с тем, что действительно видно на снимке, удалить выдуманные детали и только после этого экспортировать строку метаданных для дальнейшей проверки на стоковой площадке.\n\nMetaStocker может запускать локальные модели зрения и рассуждения в браузере посетителя. В локальном режиме вывод модели выполняется на устройстве, а не на AI-сервере. Первое скачивание модели требует интернета; также нужны совместимые браузер, WebGPU, GPU и достаточная память. Файлы модели, сохранённые в кэше браузера, не равны модели, загруженной в активную память. Поэтому в примере мы явно выбираем локальную модель, выполняем Download & load и начинаем с локального Batch size 1.",
     "sections": [
       {
         "heading": "1. Подготовьте фото и проверяемые факты",
@@ -144,10 +144,10 @@
         "example": "Видимые факты: ломтики хлеба, целая буханка, деревянный стол, кухонная сцена.\nНе подтверждено: пшеничный состав, домашний рецепт, название пекарни, страна, отсутствие глютена."
       },
       {
-        "heading": "2. Скачайте модель и начните с одного потока",
+        "heading": "2. Скачайте модель и начните с Batch size 1",
         "paragraphs": [
-          "Откройте локальный генератор, выберите локальную модель и явно нажмите Download/Load. Дождитесь готовности. Первое скачивание требует интернета. После этого файлы могут оставаться в хранилище браузера, но сохранённый браузерный кэш — не то же самое, что копия модели, загруженная для текущего вывода.",
-          "Для первого запуска установите один локальный поток. Несколько потоков могут загружать отдельные копии модели и сильнее нагружать память. Позже можно осторожно проверить второй поток, если конкретные браузер, GPU и объём памяти справляются. Поддержка WebGPU сама по себе не означает, что выбранная модель поместится в памяти.",
+          "Откройте локальный генератор, явно выберите локальную модель и нажмите Download & load. Дождитесь готовности. Первое скачивание требует интернета. После этого файлы модели могут оставаться в хранилище браузера, но сохранённая загрузка — не то же самое, что модель, загруженная в память для текущего вывода.",
+          "Для первого запуска установите локальный Batch size 1. При увеличении Batch size может потребоваться больше рабочей памяти, но дополнительные копии модели не создаются. Позже можно осторожно сравнить Batch size 2, если конкретные браузер, GPU и объём памяти справляются. Поддержка WebGPU сама по себе не означает, что выбранная модель поместится в памяти.",
           "Выберите фото хлеба и запустите генерацию. Если предпросмотр не появляется или браузер испытывает трудности, сначала проверьте состояние модели, совместимость и память, а не исправляйте метаданные наугад."
         ],
         "bullets": [
@@ -155,7 +155,7 @@
           "Автоматического облачного резервного режима нет.",
           "Выгрузка модели из памяти и удаление её файлов браузера — разные действия."
         ],
-        "example": "Начальная настройка: локальная модель; Download/Load завершён; локальных потоков: 1; файл: fresh-bread.jpg."
+        "example": "Начальная настройка: явно выбрана локальная модель; Download & load завершён; локальный Batch size: 1; файл: fresh-bread.jpg."
       },
       {
         "heading": "3. Сначала наблюдайте предпросмотр",
@@ -217,7 +217,7 @@
     ],
     "checklist": [
       "Явно скачайте и загрузите локальную модель.",
-      "Начните с одного локального потока.",
+      "Начните с локального Batch size 1.",
       "Опишите только факты, которые можете подтвердить.",
       "Просмотрите результат до редактирования.",
       "Удалите неподтверждённые ингредиенты: wheat, butter, sourdough.",
@@ -231,7 +231,7 @@
       "steps": [
         {
           "label": "Загрузите одну модель",
-          "detail": "Скачайте модель и начните с одного потока в браузере."
+          "detail": "Скачайте и загрузите модель, начав с локального Batch size 1."
         },
         {
           "label": "Проверьте хлебный черновик",
@@ -245,11 +245,11 @@
     }
   },
   "published": "2026-09-18",
-  "modified": "2026-09-18",
+  "modified": "2026-11-26",
   "bn": {
     "title": "AI দিয়ে স্থানীয়ভাবে স্টক কীওয়ার্ড তৈরি ও পর্যালোচনা করার পদ্ধতি",
     "description": "একটি রুটির ছবির মেটাডেটা স্থানীয়ভাবে তৈরি, AI-এর ভুল যাচাই এবং পরিষ্কার মার্কেটপ্লেস মেটাডেটা রপ্তানির ব্যবহারিক নির্দেশিকা।",
-    "intro": "এই নির্দেশিকায় একটি উদাহরণ ছবির জন্য সম্পূর্ণ স্থানীয় কর্মপ্রবাহ দেখানো হয়েছে: রান্নাঘরের টেবিলে রাখা তাজা রুটির ছবি। লক্ষ্য হলো AI মডেলের প্রতিটি পরামর্শ গ্রহণ করা নয়। লক্ষ্য হলো একটি কার্যকর প্রাথমিক খসড়া তৈরি করা, ছবিটি আসলে কী সমর্থন করে তা পরীক্ষা করা, বানানো তথ্য বাদ দেওয়া এবং এমন একটি সারি রপ্তানি করা যা স্টক কনট্রিবিউটর পোর্টালে আবার পর্যালোচনা করতে আপনার আপত্তি থাকবে না।\n\nMetaStocker দর্শকের ব্রাউজারে তার স্থানীয় ভিশন ও চিন্তন মডেল চালাতে পারে। স্থানীয় মোডে মডেলের ইনফারেন্স AI সার্ভারে না গিয়ে ডিভাইসেই থাকে। প্রথম মডেল ডাউনলোডের জন্য ইন্টারনেট দরকার এবং ব্রাউজারে পর্যাপ্ত মেমোরিসহ সামঞ্জস্যপূর্ণ WebGPU সেটআপ থাকা প্রয়োজন। ব্রাউজারে ডাউনলোড করা ফাইল মেমোরিতে সক্রিয়ভাবে লোড থাকা মডেলের সমান নয়, তাই ইন্টারফেসের Download/Load এবং আনলোড নিয়ন্ত্রণ গুরুত্বপূর্ণ। এই উদাহরণে শুরুতে সতর্কভাবে একটি স্থানীয় থ্রেড ব্যবহার করা হয়েছে।",
+    "intro": "এই নির্দেশিকায় একটি উদাহরণ ছবির জন্য সম্পূর্ণ স্থানীয় কর্মপ্রবাহ দেখানো হয়েছে: রান্নাঘরের টেবিলে রাখা তাজা রুটির ছবি। লক্ষ্য হলো AI মডেলের প্রতিটি পরামর্শ গ্রহণ করা নয়। লক্ষ্য হলো একটি কার্যকর প্রাথমিক খসড়া তৈরি করা, ছবিটি আসলে কী সমর্থন করে তা পরীক্ষা করা, বানানো তথ্য বাদ দেওয়া এবং এমন একটি সারি রপ্তানি করা যা স্টক কনট্রিবিউটর পোর্টালে আবার পর্যালোচনা করতে আপনার আপত্তি থাকবে না।\n\nMetaStocker দর্শকের ব্রাউজারে তার স্থানীয় ভিশন ও চিন্তন মডেল চালাতে পারে। স্থানীয় মোডে মডেলের ইনফারেন্স AI সার্ভারে না গিয়ে ডিভাইসেই থাকে। প্রথম মডেল ডাউনলোডের জন্য ইন্টারনেট দরকার এবং ব্রাউজারে পর্যাপ্ত মেমোরিসহ সামঞ্জস্যপূর্ণ WebGPU সেটআপ থাকা প্রয়োজন। ব্রাউজারে ডাউনলোড করা ফাইল মেমোরিতে সক্রিয়ভাবে লোড থাকা মডেলের সমান নয়, তাই ইন্টারফেসের Download & load এবং আনলোড নিয়ন্ত্রণ গুরুত্বপূর্ণ। এই উদাহরণে শুরুতে সতর্কভাবে স্থানীয় Batch size 1 ব্যবহার করা হয়েছে।",
     "sections": [
       {
         "heading": "১. ছবি ও তথ্য প্রস্তুত করুন",
@@ -265,10 +265,10 @@
         "example": "দৃশ্যমান তথ্য: কাটা রুটি, সম্পূর্ণ রুটি, কাঠের টেবিল, ঘরের ভেতরের খাবারের পরিবেশ।\nসমর্থনহীন অনুমান: গমের উপাদান, ঘরোয়া রেসিপি, বেকারির নাম, দেশ, গ্লুটেন-মুক্ত হওয়া।"
       },
       {
-        "heading": "২. ডাউনলোড, লোড করে একটি থ্রেড দিয়ে শুরু করুন",
+        "heading": "২. ডাউনলোড, লোড করে Batch size 1 দিয়ে শুরু করুন",
         "paragraphs": [
-          "স্থানীয় জেনারেটর খুলে একটি স্থানীয় মডেল বেছে নিন। স্পষ্টভাবে Download/Load নির্বাচন করুন এবং মডেল প্রস্তুত হওয়া পর্যন্ত অপেক্ষা করুন। প্রাথমিক ডাউনলোডের জন্য ইন্টারনেট দরকার। এরপর মডেলটি ব্রাউজারের স্টোরেজে থাকতে পারে, কিন্তু ক্যাশে থাকা ডাউনলোডটি ইনফারেন্সের জন্য বর্তমানে লোড থাকা মডেল কপির থেকে আলাদা।",
-          "প্রথম ধাপে স্থানীয় সমান্তরাল থ্রেডের সংখ্যা এক রাখুন। একাধিক স্থানীয় থ্রেড আলাদা মডেল কপি লোড করতে পারে, ফলে মেমোরির ওপর চাপ বাড়তে পারে। কর্মপ্রবাহ বুঝে গেলে, আপনার ব্রাউজার, GPU এবং উপলব্ধ মেমোরি নির্ভরযোগ্যভাবে সামলাতে পারলে দ্বিতীয় থ্রেড পরীক্ষা করতে পারেন। WebGPU সমর্থনকারী ব্রাউজার থাকলেই নির্দিষ্ট কোনো মডেল সেখানে ফিট করবে—এমন নিশ্চয়তা নেই।",
+          "স্থানীয় জেনারেটর খুলে একটি স্থানীয় মডেল বেছে নিন। স্পষ্টভাবে Download & load নির্বাচন করুন এবং মডেল প্রস্তুত হওয়া পর্যন্ত অপেক্ষা করুন। প্রাথমিক ডাউনলোডের জন্য ইন্টারনেট দরকার। এরপর মডেলটি ব্রাউজারের স্টোরেজে থাকতে পারে, কিন্তু ক্যাশে থাকা ডাউনলোডটি ইনফারেন্সের জন্য বর্তমানে লোড থাকা মডেল কপির থেকে আলাদা।",
+          "প্রথম ধাপে স্থানীয় Batch size 1 রাখুন। Batch size বাড়ালে বেশি কার্যকরী মেমোরি লাগতে পারে, তবে অতিরিক্ত মডেল কপি তৈরি হয় না। কর্মপ্রবাহ বুঝে গেলে, আপনার ব্রাউজার, GPU এবং উপলব্ধ মেমোরি নির্ভরযোগ্যভাবে সামলাতে পারলে Batch size 2 পরীক্ষা করতে পারেন। WebGPU সমর্থনকারী ব্রাউজার থাকলেই নির্দিষ্ট কোনো মডেল সেখানে ফিট করবে—এমন নিশ্চয়তা নেই।",
           "রুটির ছবিটি নির্বাচন করে তৈরি করা শুরু করুন। প্রিভিউ দেখা না গেলে বা ব্রাউজার ধীর হয়ে গেলে মেটাডেটা বদলানোর আগে মডেলের অবস্থা, ব্রাউজারের সামঞ্জস্য এবং উপলব্ধ মেমোরি পরীক্ষা করুন।"
         ],
         "bullets": [
@@ -276,7 +276,7 @@
           "স্থানীয় ইনফারেন্স চালাতে না পারলে স্বয়ংক্রিয় ক্লাউড বিকল্প পাওয়া যাবে—এমন আশা করবেন না।",
           "কাজ শেষ হলে সক্রিয় মেমোরি মুক্ত করতে মডেল আনলোড করুন; ব্রাউজারের মডেল ফাইল মুছে ফেলা আলাদা কাজ।"
         ],
-        "example": "শুরুর সেটআপ: স্থানীয় মডেল; Download/Load সম্পন্ন; স্থানীয় থ্রেড: ১; ইনপুট: fresh-bread.jpg।"
+        "example": "শুরুর সেটআপ: স্থানীয় মডেল স্পষ্টভাবে নির্বাচিত; Download & load সম্পন্ন; স্থানীয় Batch size: ১; ইনপুট: fresh-bread.jpg।"
       },
       {
         "heading": "৩. কীওয়ার্ড বিচার করার আগে প্রিভিউ দেখুন",
@@ -338,7 +338,7 @@
     ],
     "checklist": [
       "স্থানীয় মডেল স্পষ্টভাবে ডাউনলোড ও লোড করুন।",
-      "একটি স্থানীয় থ্রেড দিয়ে শুরু করুন।",
+      "স্থানীয় Batch size ১ দিয়ে শুরু করুন।",
       "শুধু যেসব তথ্যের পক্ষে যুক্তি দিতে পারেন, সেগুলো বর্ণনা করুন।",
       "সম্পাদনার আগে তৈরি হওয়া প্রিভিউ দেখুন।",
       "যাচাই না করা পর্যন্ত wheat, butter বা sourdough-এর মতো বানানো উপাদান বাদ দিন।",
@@ -352,7 +352,7 @@
       "steps": [
         {
           "label": "একটি স্থানীয় মডেল লোড করুন",
-          "detail": "মডেল ডাউনলোড/লোড করে একটি ব্রাউজার থ্রেড দিয়ে শুরু করুন।"
+          "detail": "মডেল ডাউনলোড/লোড করে স্থানীয় Batch size ১ দিয়ে শুরু করুন।"
         },
         {
           "label": "রুটির প্রিভিউ যাচাই করুন",
@@ -368,7 +368,7 @@
   "hi": {
     "title": "AI से स्थानीय रूप से स्टॉक कीवर्ड बनाना और जाँचना",
     "description": "एक ब्रेड फ़ोटो से स्थानीय रूप से स्टॉक कीवर्ड बनाने, AI की गलतियाँ जाँचने और साफ़ मार्केटप्लेस मेटाडेटा निर्यात करने की व्यावहारिक मार्गदर्शिका।",
-    "intro": "यह मार्गदर्शिका एक उदाहरण छवि के लिए पूरा स्थानीय कार्यप्रवाह दिखाती है: रसोई की मेज़ पर रखी ताज़ी ब्रेड की फ़ोटो। उद्देश्य AI मॉडल के हर सुझाव को स्वीकार करना नहीं है। उद्देश्य उपयोगी प्रारंभिक मसौदा बनाना, यह जाँचना कि छवि वास्तव में क्या समर्थित करती है, गढ़े हुए विवरण हटाना और केवल ऐसी पंक्ति निर्यात करना है जिसे स्टॉक योगदानकर्ता पोर्टल में दोबारा जाँचने में आपको संकोच न हो।\n\nMetaStocker अपने स्थानीय विज़न और सोचने वाले मॉडल आगंतुक के ब्राउज़र में चला सकता है। स्थानीय मोड में मॉडल का इनफ़रेंस AI सर्वर पर जाने के बजाय डिवाइस पर ही रहता है। पहले मॉडल डाउनलोड के लिए इंटरनेट आवश्यक है और ब्राउज़र में पर्याप्त मेमोरी वाला संगत WebGPU सेटअप होना चाहिए। ब्राउज़र में डाउनलोड की गई फ़ाइलें मेमोरी में सक्रिय रूप से लोड मॉडल के समान नहीं होतीं, इसलिए इंटरफ़ेस के Download/Load और अनलोड नियंत्रण महत्वपूर्ण हैं। यह उदाहरण सावधानी से एक स्थानीय थ्रेड से शुरू होता है।",
+    "intro": "यह मार्गदर्शिका एक उदाहरण छवि के लिए पूरा स्थानीय कार्यप्रवाह दिखाती है: रसोई की मेज़ पर रखी ताज़ी ब्रेड की फ़ोटो। उद्देश्य AI मॉडल के हर सुझाव को स्वीकार करना नहीं है। उद्देश्य उपयोगी प्रारंभिक मसौदा बनाना, यह जाँचना कि छवि वास्तव में क्या समर्थित करती है, गढ़े हुए विवरण हटाना और केवल ऐसी पंक्ति निर्यात करना है जिसे स्टॉक योगदानकर्ता पोर्टल में दोबारा जाँचने में आपको संकोच न हो।\n\nMetaStocker अपने स्थानीय विज़न और सोचने वाले मॉडल आगंतुक के ब्राउज़र में चला सकता है। स्थानीय मोड में मॉडल का इनफ़रेंस AI सर्वर पर जाने के बजाय डिवाइस पर ही रहता है। पहले मॉडल डाउनलोड के लिए इंटरनेट आवश्यक है और ब्राउज़र में पर्याप्त मेमोरी वाला संगत WebGPU सेटअप होना चाहिए। ब्राउज़र में डाउनलोड की गई फ़ाइलें मेमोरी में सक्रिय रूप से लोड मॉडल के समान नहीं होतीं, इसलिए इंटरफ़ेस के Download & load और अनलोड नियंत्रण महत्वपूर्ण हैं। यह उदाहरण सावधानी से स्थानीय Batch size 1 से शुरू होता है।",
     "sections": [
       {
         "heading": "१. छवि और तथ्यों को तैयार करें",
@@ -384,10 +384,10 @@
         "example": "दिखाई देने वाले तथ्य: कटी हुई ब्रेड, पूरी लोफ़, लकड़ी की मेज़, घर के भीतर भोजन का दृश्य।\nअसमर्थित अनुमान: गेहूँ की सामग्री, घर की रेसिपी, बेकरी का नाम, देश, ग्लूटेन-मुक्त स्थिति।"
       },
       {
-        "heading": "२. डाउनलोड, लोड करें और एक थ्रेड से शुरू करें",
+        "heading": "२. डाउनलोड, लोड करें और Batch size 1 से शुरू करें",
         "paragraphs": [
-          "स्थानीय जेनरेटर खोलें और स्थानीय मॉडल चुनें। स्पष्ट रूप से Download/Load चुनें और मॉडल तैयार होने तक प्रतीक्षा करें। प्रारंभिक डाउनलोड के लिए इंटरनेट आवश्यक है। इसके बाद मॉडल ब्राउज़र स्टोरेज में उपलब्ध रह सकता है, लेकिन कैश में रखा डाउनलोड इनफ़रेंस के लिए वर्तमान में लोड मॉडल कॉपी से अलग है।",
-          "पहले चरण में स्थानीय समानांतर थ्रेड की संख्या एक रखें। कई स्थानीय थ्रेड अलग-अलग मॉडल कॉपी लोड कर सकते हैं, जिससे मेमोरी पर दबाव बढ़ सकता है। कार्यप्रवाह समझने के बाद, यदि आपका ब्राउज़र, GPU और उपलब्ध मेमोरी इसे भरोसेमंद ढंग से संभालते हों, तो दूसरा थ्रेड आज़मा सकते हैं। WebGPU समर्थित ब्राउज़र होने से अपने-आप यह सुनिश्चित नहीं होता कि कोई विशेष मॉडल उसमें चल पाएगा।",
+          "स्थानीय जेनरेटर खोलें और स्थानीय मॉडल चुनें। स्पष्ट रूप से Download & load चुनें और मॉडल तैयार होने तक प्रतीक्षा करें। प्रारंभिक डाउनलोड के लिए इंटरनेट आवश्यक है। इसके बाद मॉडल ब्राउज़र स्टोरेज में उपलब्ध रह सकता है, लेकिन कैश में रखा डाउनलोड इनफ़रेंस के लिए वर्तमान में लोड मॉडल कॉपी से अलग है।",
+          "पहले चरण में स्थानीय Batch size 1 रखें। Batch size बढ़ाने पर अधिक कार्यशील मेमोरी लग सकती है, लेकिन मॉडल की अतिरिक्त प्रतियाँ नहीं बनतीं। कार्यप्रवाह समझने के बाद, यदि आपका ब्राउज़र, GPU और उपलब्ध मेमोरी इसे भरोसेमंद ढंग से संभालते हों, तो Batch size 2 आज़मा सकते हैं। WebGPU समर्थित ब्राउज़र होने से अपने-आप यह सुनिश्चित नहीं होता कि कोई विशेष मॉडल उसमें चल पाएगा।",
           "ब्रेड की छवि चुनें और निर्माण शुरू करें। यदि प्रीव्यू दिखाई न दे या ब्राउज़र धीमा हो जाए, तो मेटाडेटा बदलने से पहले मॉडल की स्थिति, ब्राउज़र की संगतता और उपलब्ध मेमोरी जाँचें।"
         ],
         "bullets": [
@@ -395,7 +395,7 @@
           "स्थानीय इनफ़रेंस न चल पाने पर स्वचालित क्लाउड विकल्प मिलने की अपेक्षा न करें।",
           "काम पूरा होने पर सक्रिय मेमोरी मुक्त करने के लिए मॉडल अनलोड करें; ब्राउज़र की मॉडल फ़ाइलें हटाना अलग कार्रवाई है।"
         ],
-        "example": "प्रारंभिक सेटअप: स्थानीय मॉडल; Download/Load पूरा; स्थानीय थ्रेड: १; इनपुट: fresh-bread.jpg।"
+        "example": "प्रारंभिक सेटअप: स्थानीय मॉडल स्पष्ट रूप से चुना गया; Download & load पूरा; स्थानीय Batch size: १; इनपुट: fresh-bread.jpg।"
       },
       {
         "heading": "३. कीवर्ड पर निर्णय लेने से पहले प्रीव्यू देखें",
@@ -457,7 +457,7 @@
     ],
     "checklist": [
       "स्थानीय मॉडल को स्पष्ट रूप से डाउनलोड और लोड करें।",
-      "एक स्थानीय थ्रेड से शुरू करें।",
+      "स्थानीय Batch size १ से शुरू करें।",
       "केवल उन तथ्यों का वर्णन करें जिन्हें आप प्रमाणित कर सकते हैं।",
       "संपादन से पहले बनाया गया प्रीव्यू देखें।",
       "सत्यापन न होने तक wheat, butter या sourdough जैसी गढ़ी हुई सामग्री हटाएँ।",
@@ -471,7 +471,7 @@
       "steps": [
         {
           "label": "एक स्थानीय मॉडल लोड करें",
-          "detail": "मॉडल डाउनलोड/लोड करें और एक ब्राउज़र थ्रेड से शुरुआत करें।"
+          "detail": "मॉडल डाउनलोड/लोड करें और स्थानीय Batch size १ से शुरुआत करें।"
         },
         {
           "label": "ब्रेड प्रीव्यू की जाँच करें",

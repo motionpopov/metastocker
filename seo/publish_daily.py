@@ -20,6 +20,7 @@ from translate_articles import translate,source_hash
 from plan_topics import plan_more
 from refresh_sources import refresh
 from repair_articles import repair
+from worked_examples import check_worked_examples
 
 BASE=Path('/opt/metastocker')
 STATE=BASE/'editorial'
@@ -115,11 +116,12 @@ def run(check_only=False, force=False):
                             article.update({lang:translated[lang] for lang in ('bn','hi')})
                     try:
                         validate(article,sources,schema,topic,complete=True)
+                        check_worked_examples(article, topic)
                     except ValueError as error:
                         issues=[str(error)]
                     else:
                         result['status']='reviewing';status(result)
-                        verdict=review([article],review_path,fresh_sources=fresh_sources)['articles'][0]
+                        verdict=review([article],review_path,fresh_sources=fresh_sources,assignment=topic)['articles'][0]
                         if verdict['approved'] and not verdict['issues']:
                             atomic(draft,article)
                             break
